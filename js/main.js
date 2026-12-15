@@ -1,162 +1,174 @@
-// ==============================
-// Menu mobile
-// ==============================
-function setupMobileMenu() {
-  const header = document.getElementById('site-header');
-  const toggleButton = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelectorAll('#nav-links a');
+(() => {
+  'use strict';
 
-  if (!header || !toggleButton) return;
+  const root = document.documentElement;
+  root.classList.add('js');
 
-  toggleButton.addEventListener('click', () => {
-    const isOpen = header.classList.toggle('nav-open');
-    toggleButton.setAttribute('aria-expanded', String(isOpen));
-  });
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('nav-principal');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      if (header.classList.contains('nav-open')) {
-        header.classList.remove('nav-open');
-        toggleButton.setAttribute('aria-expanded', 'false');
+  /* ---------- Menu mobile acessível ---------- */
+
+  const setMenu = (open) => {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    nav.classList.toggle('is-open', open);
+  };
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggle.focus();
       }
     });
-  });
-}
 
-
-// ==============================
-// Parallax do orb do hero
-// ==============================
-
-const orb = document.querySelector('.hero-orb');
-
-function updateOrb(x, y) {
-  // Sempre parte do ponto central (-50%, -50%)
-  orb.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
-}
-
-// Parallax pelo mouse
-document.addEventListener('mousemove', (e) => {
-  const x = (e.clientX - window.innerWidth / 2) / 50;
-  const y = (e.clientY - window.innerHeight / 2) / 50;
-  updateOrb(x, y);
-});
-
-
-// Inicializa o orb no centro sem salto
-updateOrb(0, 0);
-
-
-
-// ==============================
-// Destaque de seção no scroll
-// ==============================
-function setupSectionHighlightOnScroll() {
-  const navLinks = document.querySelectorAll('#nav-links a');
-
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.forEach((l) => l.classList.remove('nav-link-active'));
-      link.classList.add('nav-link-active');
-
-      setTimeout(() => {
-        link.classList.remove('nav-link-active');
-      }, 1500);
-
-      const href = link.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
-
-      const section = document.querySelector(href);
-      if (!section) return;
-
-      const heading = section.querySelector('h2') || section.querySelector('h1');
-      if (!heading) return;
-
-      setTimeout(() => {
-        heading.classList.add('section-highlight');
-        setTimeout(() => {
-          heading.classList.remove('section-highlight');
-        }, 1200);
-      }, 300);
+    document.addEventListener('click', (event) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      const target = event.target;
+      if (target instanceof Element && (target.closest('.menu-toggle') || target.closest('#nav-principal'))) return;
+      setMenu(false);
     });
-  });
-}
 
-// ==============================
-// Animação das redes sociais
-// ==============================
-function setupSocialLinksAnimationOnScroll() {
-  const container = document.querySelector('.social-links');
-  const socialLinks = document.querySelectorAll('.social-link');
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
 
-  if (!container || socialLinks.length === 0) return;
-  if (!('IntersectionObserver' in window)) return;
+    const desktopQuery = window.matchMedia('(min-width: 861px)');
+    desktopQuery.addEventListener('change', (event) => {
+      if (event.matches) setMenu(false);
+    });
+  }
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+  /* ---------- Estado do cabeçalho ao rolar ---------- */
 
-        socialLinks.forEach((link, index) => {
-          setTimeout(() => {
-            link.classList.add('social-enter');
-          }, index * 80);
+  const updateHeader = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  /* ---------- Navegação ativa por seção ---------- */
+
+  const sectionIds = ['sobre', 'projetos', 'stack', 'contato'];
+  const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+  const setActiveLink = (id) => {
+    navLinks.forEach((link) => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveLink(entry.target.id);
         });
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+    );
+    sections.forEach((section) => spy.observe(section));
+  }
 
-        obs.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.3 }
-  );
+  /* ---------- Revelação suave ao rolar ---------- */
 
-  observer.observe(container);
-}
+  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
 
-// ==============================
-// Reveal das seções
-// ==============================
-function setupScrollReveal() {
-  const sections = document.querySelectorAll('main section');
+  if (revealItems.length && 'IntersectionObserver' in window && !motionQuery.matches) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+    );
 
-  if (!('IntersectionObserver' in window) || sections.length === 0) return;
+    revealItems.forEach((item) => {
+      const rect = item.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.98) {
+        item.classList.add('reveal-pending');
+        revealObserver.observe(item);
+      }
+    });
 
-  sections.forEach((section) => {
-    section.classList.add('reveal-section');
+    motionQuery.addEventListener('change', (event) => {
+      if (event.matches) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    });
+  }
+
+  /* ---------- Copiar e-mail com feedback acessível ---------- */
+
+  const copyButton = document.querySelector('[data-copy-email]');
+  const copyStatus = document.getElementById('copy-status');
+  let copyTimer;
+
+  const legacyCopy = (text) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.className = 'visually-hidden';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (error) {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  };
+
+  if (copyButton && copyStatus) {
+    copyButton.addEventListener('click', async () => {
+      const email = copyButton.getAttribute('data-copy-email') || '';
+      if (!email) return;
+      let copied = false;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } else {
+          copied = legacyCopy(email);
+        }
+      } catch (error) {
+        copied = legacyCopy(email);
+      }
+
+      window.clearTimeout(copyTimer);
+      copyStatus.textContent = copied
+        ? 'E-mail copiado para a área de transferência.'
+        : 'Não foi possível copiar automaticamente. Selecione o endereço acima e copie manualmente.';
+      copyTimer = window.setTimeout(() => {
+        copyStatus.textContent = '';
+      }, copied ? 3200 : 6000);
+    });
+  }
+
+  /* ---------- Ano do rodapé ---------- */
+
+  document.querySelectorAll('[data-current-year]').forEach((node) => {
+    node.textContent = String(new Date().getFullYear());
   });
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.18 }
-  );
-
-  sections.forEach((section) => observer.observe(section));
-}
-
-// ==============================
-// Animação de entrada do hero
-// ==============================
-function setupHeroEntrance() {
-  const orb = document.querySelector('.hero-orb');
-  const person = document.querySelector('.hero-person');
-
-  if (orb) orb.classList.add('hero-enter');
-  if (person) person.classList.add('hero-enter');
-}
-
-// ==============================
-// Inicialização geral
-// ==============================
-document.addEventListener('DOMContentLoaded', () => {
-  setupMobileMenu();
-  setupSectionHighlightOnScroll();
-  setupScrollReveal();
-  setupSocialLinksAnimationOnScroll();
-  setupHeroEntrance();
-});
+})();
