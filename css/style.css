@@ -1669,13 +1669,13 @@ svg {
 
 .reveal-pending {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(28px) scale(0.982);
 }
 
 .reveal-pending.is-visible {
   opacity: 1;
   transform: none;
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
 }
 
 /* ---------- Responsivo ---------- */
@@ -1888,6 +1888,441 @@ svg {
   }
 }
 
+/* ==========================================================================
+   Movimento
+   Camadas combinadas: ambiente (órbita), resposta tátil (interação) e
+   coreografia de entrada/leitura (fluxo). Apenas CSS, sem dependências.
+   ========================================================================== */
+
+/* ---------- Órbita — presença ambiente e assinatura visual ---------- */
+
+.orbit-a {
+  animation: orbit-a-spin 26s linear infinite;
+}
+
+.orbit-a::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px 3px rgba(196, 181, 253, 0.55);
+}
+
+.orbit-b {
+  animation: orbit-tilt-b 12s ease-in-out infinite;
+}
+
+.orbit-c {
+  animation: orbit-tilt-c 15s ease-in-out infinite;
+}
+
+.hero-orb {
+  animation: orb-float 10s ease-in-out infinite;
+}
+
+.hero-orb::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 200deg, rgba(221, 214, 254, 0.26) 280deg, transparent 360deg);
+  filter: blur(16px);
+  opacity: 0.65;
+  pointer-events: none;
+  animation: orb-sheen 16s linear infinite;
+}
+
+.hero-code-card {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.brand-moon {
+  animation: moon-pulse 4.2s ease-in-out infinite;
+}
+
+.btn .icon {
+  transition: transform 0.25s var(--ease);
+}
+
+.btn-primary:hover .icon {
+  transform: translateY(3px);
+}
+
+@keyframes orbit-a-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-tilt-b {
+  0%,
+  100% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(-23deg);
+  }
+}
+
+@keyframes orbit-tilt-c {
+  0%,
+  100% {
+    transform: rotate(36deg);
+  }
+  50% {
+    transform: rotate(31deg);
+  }
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.012);
+  }
+}
+
+@keyframes orb-sheen {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes moon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ---------- Interação — resposta tátil a hover/foco ---------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.38) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 0.65s var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(130%);
+}
+
+.btn-ghost::after {
+  background: linear-gradient(110deg, transparent 32%, rgba(196, 181, 253, 0.2) 50%, transparent 68%);
+}
+
+.project-card,
+.principle-card,
+.stack-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), border-color 0.3s ease, box-shadow 0.4s var(--ease);
+}
+
+.project-card:hover,
+.stack-card:hover {
+  transform: perspective(900px) translateY(-6px) rotateX(1.2deg) rotateY(-1.2deg);
+  border-color: var(--border-strong);
+  box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.95), 0 18px 46px -24px rgba(124, 58, 237, 0.42);
+}
+
+.project-card-wip:hover {
+  border-color: rgba(252, 211, 77, 0.42);
+}
+
+.principle-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.9), 0 12px 36px -22px rgba(124, 58, 237, 0.35);
+}
+
+.project-card::after,
+.principle-card::after,
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(80% 60% at 85% 0%, rgba(196, 181, 253, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-card:hover::after,
+.principle-card:hover::after,
+.stack-card:hover::after {
+  opacity: 1;
+}
+
+.project-card-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(221, 214, 254, 0.16) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.8s var(--ease);
+}
+
+.project-card:hover .project-card-visual::after {
+  transform: translateX(100%);
+}
+
+.project-feature {
+  transition: border-color 0.3s ease, box-shadow 0.4s var(--ease);
+}
+
+.project-feature::before {
+  opacity: 0.75;
+  transition: opacity 0.5s ease, transform 0.6s var(--ease);
+}
+
+.project-feature:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card), 0 0 70px -34px rgba(124, 58, 237, 0.5);
+}
+
+.project-feature:hover::before {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.flow-step {
+  transition: transform 0.25s var(--ease);
+}
+
+.flow-step:hover {
+  transform: translateX(4px);
+}
+
+.flow-num {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
+}
+
+.flow-step:hover .flow-num {
+  animation: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.12);
+  transform: scale(1.04);
+}
+
+.link-arrow .icon,
+.contact-arrow {
+  transition: transform 0.3s var(--ease);
+}
+
+.link-arrow:hover .icon {
+  transform: translate(4px, -4px);
+}
+
+.contact-link:hover {
+  transform: translate(4px, -2px);
+  border-color: var(--border-strong);
+}
+
+.contact-link:hover .contact-arrow {
+  transform: translate(4px, -4px);
+}
+
+.brand-mark {
+  transition: transform 0.5s var(--ease);
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(24deg);
+}
+
+.nav-link {
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease);
+}
+
+.nav-link:not(.is-active):hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- Fluxo — coreografia de entrada e leitura ---------- */
+
+.hero-copy > * {
+  animation: flow-rise 0.8s var(--ease) both;
+}
+
+.hero-copy > :nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.hero-copy > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.hero-copy > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.hero-copy > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+
+.hero-copy > :nth-child(5) {
+  animation-delay: 0.36s;
+}
+
+.hero-visual {
+  animation: flow-visual 1s var(--ease) 0.18s both;
+}
+
+.hero-facts {
+  animation: flow-rise 0.9s var(--ease) 0.46s both;
+}
+
+@keyframes flow-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flow-visual {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section-head .section-kicker::after {
+  transform-origin: left center;
+  transition: transform 0.8s var(--ease) 0.15s;
+}
+
+.section-head.reveal-pending:not(.is-visible) .section-kicker::after {
+  transform: scaleX(0);
+}
+
+.principles .reveal-pending.is-visible:nth-child(2),
+.project-grid .reveal-pending.is-visible:nth-child(2),
+.stack-grid .reveal-pending.is-visible:nth-child(2) {
+  transition-delay: 0.09s;
+}
+
+.principles .reveal-pending.is-visible:nth-child(3),
+.project-grid .reveal-pending.is-visible:nth-child(3),
+.stack-grid .reveal-pending.is-visible:nth-child(3) {
+  transition-delay: 0.18s;
+}
+
+.stack-grid .reveal-pending.is-visible:nth-child(4) {
+  transition-delay: 0.27s;
+}
+
+.flow-num {
+  animation: flow-step-pulse 3.2s ease-in-out infinite;
+}
+
+.flow-steps .flow-step:nth-child(2) .flow-num {
+  animation-delay: 0.4s;
+}
+
+.flow-steps .flow-step:nth-child(3) .flow-num {
+  animation-delay: 0.8s;
+}
+
+.flow-steps .flow-step:nth-child(4) .flow-num {
+  animation-delay: 1.2s;
+}
+
+@keyframes flow-step-pulse {
+  0%,
+  45%,
+  100% {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 0 rgba(196, 181, 253, 0);
+    transform: scale(1);
+  }
+  12% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 5px rgba(196, 181, 253, 0.12);
+    transform: scale(1.06);
+  }
+}
+
+.flow-dot {
+  animation: flow-dot-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes flow-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(196, 181, 253, 0.06);
+  }
+}
+
+.bot-arrow {
+  display: inline-block;
+  animation: flow-arrow 1.8s ease-in-out infinite;
+}
+
+.bot-flow .bot-arrow:nth-child(4) {
+  animation-delay: 0.35s;
+}
+
+@keyframes flow-arrow {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}
+
+.reveal-pending:not(.is-visible) .flow-num,
+.reveal-pending:not(.is-visible) .flow-dot,
+.reveal-pending:not(.is-visible) .bot-arrow {
+  animation-play-state: paused;
+}
+
 /* ---------- Movimento reduzido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1899,6 +2334,7 @@ svg {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -1916,5 +2352,17 @@ svg {
   .eyebrow-dot {
     animation: none !important;
     opacity: 1 !important;
+  }
+
+  .hero-copy > *,
+  .hero-visual,
+  .hero-facts {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-orb::before {
+    display: none;
   }
 }

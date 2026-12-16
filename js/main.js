@@ -93,8 +93,13 @@
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            const target = entry.target;
+            target.classList.add('is-visible');
+            observer.unobserve(target);
+            /* Libera os hovers depois que a entrada termina (inclui atraso em cascata). */
+            window.setTimeout(() => {
+              target.classList.remove('reveal-pending');
+            }, 1300);
           }
         });
       },
