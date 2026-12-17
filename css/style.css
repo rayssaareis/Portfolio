@@ -944,6 +944,321 @@ svg {
   color: var(--text-muted);
 }
 
+/* ---------- Carrossel da seção Sobre ---------- */
+
+.about-carousel {
+  margin-top: 1.35rem;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(20, 26, 46, 0.58), rgba(10, 14, 26, 0.88));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.35s var(--ease);
+}
+
+.about-carousel:hover {
+  border-color: var(--border-strong);
+}
+
+.carousel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.85rem;
+  background: rgba(7, 9, 16, 0.42);
+  border-bottom: 1px solid var(--border);
+}
+
+.carousel-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.carousel-counter {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.carousel-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carousel-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+}
+
+.carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--text-muted);
+  background: rgba(13, 18, 32, 0.74);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.carousel-btn:hover {
+  color: var(--text);
+  background: rgba(167, 139, 250, 0.14);
+  border-color: var(--accent);
+}
+
+.carousel-btn:active {
+  transform: scale(0.95);
+}
+
+.carousel-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.carousel-viewport {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.6rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  background: rgba(7, 9, 16, 0.56);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-viewport:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.carousel-slide {
+  position: relative;
+  flex: 0 0 auto;
+  height: clamp(155px, 18vw, 185px);
+  overflow: hidden;
+  background: rgba(13, 18, 32, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.25s ease;
+}
+
+.carousel-slide:hover {
+  border-color: var(--border-strong);
+}
+
+.carousel-img {
+  display: block;
+  width: auto;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-expand {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--text-muted);
+  background: rgba(7, 9, 16, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-slide:hover .carousel-expand,
+.carousel-expand:focus-visible {
+  opacity: 1;
+}
+
+.carousel-expand:hover,
+.carousel-expand:focus-visible {
+  color: var(--text);
+  background: rgba(13, 18, 32, 0.94);
+  border-color: var(--accent);
+}
+
+.carousel-expand .icon {
+  width: 12px;
+  height: 12px;
+}
+
+@media (hover: none) {
+  .carousel-expand {
+    opacity: 0.85;
+  }
+}
+
+.carousel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.85rem;
+  background: rgba(7, 9, 16, 0.48);
+  border-top: 1px solid var(--border);
+}
+
+.carousel-foot .carousel-caption {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex: 0 0 auto;
+}
+
+.carousel-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  background: rgba(196, 181, 253, 0.28);
+  border-radius: var(--radius-full);
+  transition: width 0.25s var(--ease), background-color 0.25s ease;
+}
+
+.carousel-dot::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.carousel-dot:hover {
+  background: rgba(196, 181, 253, 0.55);
+}
+
+.carousel-dot.is-active {
+  width: 18px;
+  background: var(--accent);
+}
+
+html:not(.js) .carousel-nav,
+html:not(.js) .carousel-dots,
+html:not(.js) .carousel-expand {
+  display: none;
+}
+
+html:not(.js) .carousel-viewport {
+  cursor: default;
+}
+
+.carousel-lightbox {
+  max-width: min(92vw, 880px);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.carousel-lightbox::backdrop {
+  background: rgba(5, 7, 13, 0.84);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background: linear-gradient(155deg, rgba(20, 26, 46, 0.96), rgba(9, 13, 24, 0.98));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.95);
+}
+
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  max-height: 70vh;
+  overflow: hidden;
+  background: rgba(7, 9, 16, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.lightbox-img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 /* ---------- Projetos ---------- */
 
 .badge {
@@ -1977,6 +2292,14 @@ svg {
 
   .principles {
     gap: 0.75rem;
+  }
+
+  .carousel-slide {
+    height: 160px;
+  }
+
+  .carousel-tag {
+    max-width: 14ch;
   }
 
   .contact-links {

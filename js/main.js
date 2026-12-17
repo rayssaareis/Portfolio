@@ -177,6 +177,418 @@
     node.textContent = String(new Date().getFullYear());
   });
 
+  /* ---------- Carrossel da seção Sobre ---------- */
+
+  const carousel = document.querySelector('[data-carousel]');
+  if (carousel) {
+    const viewport = carousel.querySelector('[data-carousel-viewport]');
+    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+    const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
+    const prevBtn = carousel.querySelector('[data-carousel-prev]');
+    const nextBtn = carousel.querySelector('[data-carousel-next]');
+    const counterEl = carousel.querySelector('[data-carousel-counter]');
+    const tagEl = carousel.querySelector('[data-carousel-tag]');
+    const captionEl = carousel.querySelector('[data-carousel-caption]');
+
+    const lightbox = document.getElementById('carousel-lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTag = document.getElementById('lightbox-tag');
+    const lbCaption = document.getElementById('lightbox-caption');
+    const lbPrev = lightbox ? lightbox.querySelector('[data-lightbox-prev]') : null;
+    const lbNext = lightbox ? lightbox.querySelector('[data-lightbox-next]') : null;
+    const lbClose = lightbox ? lightbox.querySelector('[data-lightbox-close]') : null;
+
+    if (viewport && slides.length) {
+      const DRIFT_SPEED = 22;
+      const IDLE_DELAY = 2200;
+
+      slides.forEach((slide, idx) => {
+        slide.dataset.slideIndex = String(idx);
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.slideIndex = String(idx);
+        clone.querySelectorAll('button').forEach((btn) => {
+          btn.tabIndex = -1;
+          btn.setAttribute('aria-hidden', 'true');
+        });
+        viewport.appendChild(clone);
+      });
+
+      const formatNum = (n) => String(n).padStart(2, '0');
+      const totalLabel = formatNum(slides.length);
+
+      let current = 0;
+      let lightboxIndex = 0;
+      let loopWidth = 0;
+      let slideOffsets = [];
+      let scrollPos = 0;
+      let lastAppliedScroll = 0;
+      let inertiaVel = 0;
+      let glideRemaining = 0;
+      let autoBlend = 0;
+      let idleUntil = performance.now() + 900;
+      let inView = false;
+      let rafId = 0;
+      let lastFrameTime = 0;
+      let touching = false;
+      let expandHover = false;
+      let lastTrigger = null;
+
+      let dragActive = false;
+      let dragId = -1;
+      let dragLastX = 0;
+      let dragLastTime = 0;
+      let dragVelocity = 0;
+
+      const wrapPos = (pos) => {
+        if (loopWidth <= 0) return 0;
+        const mod = pos % loopWidth;
+        return mod < 0 ? mod + loopWidth : mod;
+      };
+
+      const measure = () => {
+        const firstOffset = slides[0].offsetLeft;
+        const firstClone = viewport.children[slides.length];
+        loopWidth = firstClone ? firstClone.offsetLeft - firstOffset : 0;
+        slideOffsets = slides.map((s) => s.offsetLeft - firstOffset);
+        if (loopWidth > 0) {
+          scrollPos = wrapPos(scrollPos);
+          viewport.scrollLeft = scrollPos;
+          lastAppliedScroll = viewport.scrollLeft;
+        }
+      };
+
+      const pauseDrift = (delay = IDLE_DELAY) => {
+        idleUntil = Math.max(idleUntil, performance.now() + delay);
+        autoBlend = 0;
+      };
+
+      const syncLightbox = (idx) => {
+        if (!lightbox || !lbImg) return;
+        const slide = slides[idx];
+        const img = slide.querySelector('.carousel-img');
+        if (!img) return;
+        lightboxIndex = idx;
+        lbImg.src = img.currentSrc || img.getAttribute('src') || '';
+        lbImg.alt = img.alt || '';
+        if (lbTag) lbTag.textContent = slide.dataset.tag || '';
+        if (lbCaption) lbCaption.textContent = slide.dataset.caption || img.alt || '';
+      };
+
+      const updateMeta = (idx) => {
+        if (idx === current && counterEl && counterEl.textContent) return;
+        current = idx;
+        const slide = slides[idx];
+        if (counterEl) counterEl.textContent = `${formatNum(idx + 1)} / ${totalLabel}`;
+        if (tagEl) tagEl.textContent = slide.dataset.tag || '';
+        if (captionEl) captionEl.textContent = slide.dataset.caption || '';
+
+        dots.forEach((dot, i) => {
+          const active = i === idx;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
+      };
+
+      const detectActiveSlide = () => {
+        if (!slideOffsets.length || loopWidth <= 0) return;
+        const probe = wrapPos(scrollPos + Math.min(56, viewport.clientWidth * 0.14));
+        let active = 0;
+        for (let i = 0; i < slideOffsets.length; i += 1) {
+          if (probe >= slideOffsets[i]) active = i;
+          else break;
+        }
+        updateMeta(active);
+      };
+
+      const glideToIndex = (index) => {
+        const targetIdx = ((index % slides.length) + slides.length) % slides.length;
+        updateMeta(targetIdx);
+        if (loopWidth <= 0 || !slideOffsets.length) return;
+        const targetOffset = slideOffsets[targetIdx];
+        let delta = targetOffset - scrollPos;
+        if (delta > loopWidth / 2) delta -= loopWidth;
+        if (delta < -loopWidth / 2) delta += loopWidth;
+        inertiaVel = 0;
+        glideRemaining = motionQuery.matches ? 0 : delta;
+        if (motionQuery.matches) {
+          scrollPos = wrapPos(targetOffset);
+          viewport.scrollLeft = scrollPos;
+          lastAppliedScroll = viewport.scrollLeft;
+        }
+        pauseDrift();
+      };
+
+      const tick = (now) => {
+        if (!inView || document.hidden) {
+          rafId = 0;
+          return;
+        }
+
+        const dt = lastFrameTime ? Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)) : 0.016;
+        lastFrameTime = now;
+
+        if (!dragActive && !touching && loopWidth > 0) {
+          let moved = false;
+
+          if (Math.abs(glideRemaining) > 0.4) {
+            const step = glideRemaining * (1 - Math.exp(-9 * dt));
+            scrollPos = wrapPos(scrollPos + step);
+            glideRemaining -= step;
+            if (Math.abs(glideRemaining) <= 0.4) glideRemaining = 0;
+            moved = true;
+          } else if (Math.abs(inertiaVel) > 6) {
+            scrollPos = wrapPos(scrollPos + inertiaVel * dt);
+            inertiaVel *= Math.exp(-5.2 * dt);
+            if (Math.abs(inertiaVel) <= 6) inertiaVel = 0;
+            moved = true;
+          } else if (
+            !motionQuery.matches &&
+            !expandHover &&
+            !(lightbox && lightbox.open) &&
+            !carousel.matches(':focus-within') &&
+            now >= idleUntil
+          ) {
+            autoBlend = Math.min(1, autoBlend + dt * 1.1);
+            scrollPos = wrapPos(scrollPos + DRIFT_SPEED * autoBlend * dt);
+            moved = true;
+          } else {
+            autoBlend = Math.max(0, autoBlend - dt * 3);
+          }
+
+          if (moved) {
+            viewport.scrollLeft = scrollPos;
+            lastAppliedScroll = viewport.scrollLeft;
+            detectActiveSlide();
+          }
+        }
+
+        rafId = window.requestAnimationFrame(tick);
+      };
+
+      const startLoop = () => {
+        if (rafId || !inView || document.hidden) return;
+        lastFrameTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      };
+
+      const stopLoop = () => {
+        if (!rafId) return;
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => glideToIndex(current - 1));
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => glideToIndex(current + 1));
+      }
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => glideToIndex(idx));
+      });
+
+      viewport.addEventListener('scroll', () => {
+        if (dragActive) return;
+        if (Math.abs(viewport.scrollLeft - lastAppliedScroll) <= 2) return;
+        scrollPos = wrapPos(viewport.scrollLeft);
+        lastAppliedScroll = viewport.scrollLeft;
+        glideRemaining = 0;
+        inertiaVel = 0;
+        pauseDrift();
+        detectActiveSlide();
+      }, { passive: true });
+
+      viewport.addEventListener('touchstart', () => {
+        touching = true;
+        glideRemaining = 0;
+        inertiaVel = 0;
+        if (loopWidth > viewport.clientWidth && viewport.scrollLeft < 4) {
+          const shifted = loopWidth + viewport.scrollLeft;
+          viewport.scrollLeft = shifted;
+          lastAppliedScroll = viewport.scrollLeft;
+        }
+        pauseDrift();
+      }, { passive: true });
+
+      const endTouch = () => {
+        touching = false;
+        scrollPos = wrapPos(viewport.scrollLeft);
+        pauseDrift();
+      };
+
+      viewport.addEventListener('touchend', endTouch, { passive: true });
+      viewport.addEventListener('touchcancel', endTouch, { passive: true });
+
+      const finishDrag = (event) => {
+        if (!dragActive || event.pointerId !== dragId) return;
+        dragActive = false;
+        viewport.classList.remove('is-dragging');
+        if (viewport.hasPointerCapture(dragId)) {
+          viewport.releasePointerCapture(dragId);
+        }
+        dragId = -1;
+
+        if (performance.now() - dragLastTime < 90) {
+          inertiaVel = Math.max(-1400, Math.min(1400, dragVelocity * 1000));
+        } else {
+          inertiaVel = 0;
+        }
+        pauseDrift();
+      };
+
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch') return;
+        if (event.button !== 0) return;
+        if (event.target instanceof Element && event.target.closest('button')) return;
+
+        dragActive = true;
+        dragId = event.pointerId;
+        dragLastX = event.clientX;
+        dragLastTime = performance.now();
+        dragVelocity = 0;
+        inertiaVel = 0;
+        glideRemaining = 0;
+
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture(dragId);
+        pauseDrift();
+      });
+
+      viewport.addEventListener('pointermove', (event) => {
+        if (!dragActive || event.pointerId !== dragId) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - dragLastTime);
+        const dx = event.clientX - dragLastX;
+        const instVel = -dx / dt;
+        dragVelocity = dragVelocity * 0.65 + instVel * 0.35;
+        dragLastX = event.clientX;
+        dragLastTime = now;
+
+        scrollPos = wrapPos(scrollPos - dx);
+        viewport.scrollLeft = scrollPos;
+        lastAppliedScroll = viewport.scrollLeft;
+        detectActiveSlide();
+      });
+
+      viewport.addEventListener('pointerup', finishDrag);
+      viewport.addEventListener('pointercancel', finishDrag);
+      viewport.addEventListener('dragstart', (event) => event.preventDefault());
+
+      viewport.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          glideToIndex(current - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          glideToIndex(current + 1);
+        }
+      });
+
+      carousel.querySelectorAll('.carousel-expand').forEach((btn) => {
+        btn.addEventListener('pointerenter', () => {
+          expandHover = true;
+        });
+        btn.addEventListener('pointerleave', () => {
+          expandHover = false;
+          pauseDrift(900);
+        });
+      });
+
+      carousel.addEventListener('focusout', () => {
+        pauseDrift(900);
+      });
+
+      window.addEventListener('resize', measure);
+      viewport.querySelectorAll('.carousel-img').forEach((img) => {
+        if (!img.complete) img.addEventListener('load', measure, { once: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopLoop();
+        else startLoop();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (inView) startLoop();
+            else stopLoop();
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(carousel);
+      } else {
+        inView = true;
+        startLoop();
+      }
+
+      if (lightbox && typeof lightbox.showModal === 'function') {
+        viewport.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const trigger = target.closest('[data-carousel-zoom]');
+          if (!trigger) return;
+          const slide = trigger.closest('.carousel-slide');
+          const idx = slide ? Number(slide.dataset.slideIndex || 0) : 0;
+          lastTrigger = trigger;
+          syncLightbox(idx);
+          pauseDrift();
+          lightbox.showModal();
+        });
+
+        if (lbPrev) {
+          lbPrev.addEventListener('click', () => {
+            const next = (lightboxIndex - 1 + slides.length) % slides.length;
+            syncLightbox(next);
+            glideToIndex(next);
+          });
+        }
+
+        if (lbNext) {
+          lbNext.addEventListener('click', () => {
+            const next = (lightboxIndex + 1) % slides.length;
+            syncLightbox(next);
+            glideToIndex(next);
+          });
+        }
+
+        if (lbClose) {
+          lbClose.addEventListener('click', () => lightbox.close());
+        }
+
+        lightbox.addEventListener('click', (event) => {
+          if (event.target === lightbox) lightbox.close();
+        });
+
+        lightbox.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const next = (lightboxIndex - 1 + slides.length) % slides.length;
+            syncLightbox(next);
+            glideToIndex(next);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            const next = (lightboxIndex + 1) % slides.length;
+            syncLightbox(next);
+            glideToIndex(next);
+          }
+        });
+
+        lightbox.addEventListener('close', () => {
+          if (lastTrigger instanceof HTMLElement) lastTrigger.focus();
+          pauseDrift(1200);
+        });
+      }
+
+      measure();
+      updateMeta(0);
+    }
+  }
+
   /* ---------- Desintegração do retrato: Simplex Noise ---------- */
 
   const fxStage = document.querySelector('.hero-stage');
