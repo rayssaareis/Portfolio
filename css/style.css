@@ -807,6 +807,74 @@ svg {
   color: var(--text-muted);
 }
 
+/* ---------- Título TechText (seção 01 Sobre) ---------- */
+
+.tech-title {
+  position: relative;
+}
+
+.tech-title-canvas {
+  display: none;
+}
+
+.tech-title.tech-ready {
+  width: min(calc(100% + 6.5rem), calc(100vw - 2 * var(--gutter)));
+  height: clamp(5.5rem, 4.93rem + 1.19vw, 6rem);
+  margin-block: -0.6rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.tech-title.tech-ready .tech-title-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tech-title.tech-ready .tech-title-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tech-title.tech-ready[data-tech-cursor="grab"] {
+  cursor: grab;
+}
+
+.tech-title.tech-ready[data-tech-cursor="grabbing"] {
+  cursor: grabbing;
+}
+
+.tech-title.tech-ready[data-tech-cursor="pointer"] {
+  cursor: pointer;
+}
+
+/* Letras arrastadas/lançadas continuam visíveis sobre o restante da página. */
+.tech-title-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.tech-title-overlay.is-active {
+  visibility: visible;
+}
+
 /* ---------- Sobre ---------- */
 
 .about-grid {
