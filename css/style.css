@@ -2170,6 +2170,28 @@ svg {
   transform: translateY(-1px);
 }
 
+/* ---------- Desintegração do retrato: Simplex Noise ---------- */
+
+.fx-dis {
+  position: absolute;
+  top: -44px;
+  left: -44px;
+  z-index: 4;
+  display: block;
+  width: calc(100% + 88px);
+  height: calc(100% + 88px);
+  pointer-events: none;
+  opacity: 0;
+}
+
+html.fx-on .fx-dis {
+  opacity: 1;
+}
+
+html.fx-on .hero-figure > picture img {
+  opacity: 0;
+}
+
 /* ---------- Fluxo — coreografia de entrada e leitura ---------- */
 
 .hero-copy > * {
@@ -2364,5 +2386,13 @@ svg {
 
   .hero-orb::before {
     display: none;
+  }
+
+  .fx-dis {
+    display: none !important;
+  }
+
+  html.fx-on .hero-figure > picture img {
+    opacity: 1 !important;
   }
 }
