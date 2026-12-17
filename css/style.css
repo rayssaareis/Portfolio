@@ -246,19 +246,12 @@ svg {
   flex: 0 0 auto;
 }
 
-.brand-orbit {
-  fill: none;
-  stroke: var(--accent-strong);
-  stroke-width: 1.6;
-  opacity: 0.85;
-}
-
-.brand-planet {
-  fill: var(--accent);
-}
-
-.brand-moon {
-  fill: var(--text);
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 24px;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.5));
 }
 
 .brand-dot {
@@ -654,7 +647,7 @@ svg {
   position: absolute;
   inset: 16% 8% 0 4%;
   z-index: -1;
-  background: radial-gradient(ellipse at 44% 58%, rgba(3, 5, 14, 0.38) 0%, rgba(3, 5, 14, 0.21) 46%, transparent 74%);
+  background: radial-gradient(ellipse at 44% 58%, rgba(3, 5, 14, 0.228) 0%, rgba(3, 5, 14, 0.126) 46%, transparent 74%);
   border-radius: 50%;
   filter: blur(22px);
   pointer-events: none;
@@ -665,8 +658,8 @@ svg {
   width: 100%;
   height: auto;
   filter:
-    drop-shadow(-8px 10px 10px rgba(2, 4, 12, 0.46))
-    drop-shadow(-18px 24px 32px rgba(2, 4, 12, 0.26));
+    drop-shadow(-8px 10px 10px rgba(2, 4, 12, 0.276))
+    drop-shadow(-18px 24px 32px rgba(2, 4, 12, 0.156));
 }
 
 .hero-code-card {
@@ -1649,6 +1642,36 @@ svg {
   color: var(--text-muted);
 }
 
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.footer-logo {
+  display: block;
+  width: auto;
+  height: 34px;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 14px rgba(124, 58, 237, 0.45));
+  transition: transform 0.5s var(--ease);
+}
+
+.footer-brand:hover .footer-logo {
+  transform: rotate(12deg) scale(1.04);
+}
+
+.footer-note {
+  margin: 0;
+}
+
 .footer-link {
   display: inline-flex;
   align-items: center;
@@ -1941,10 +1964,6 @@ svg {
   animation: float-soft 7s ease-in-out infinite;
 }
 
-.brand-moon {
-  animation: moon-pulse 4.2s ease-in-out infinite;
-}
-
 .btn .icon {
   transition: transform 0.25s var(--ease);
 }
@@ -2002,16 +2021,6 @@ svg {
   }
   50% {
     transform: translateY(-4px);
-  }
-}
-
-@keyframes moon-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
   }
 }
 
@@ -2158,8 +2167,8 @@ svg {
   transition: transform 0.5s var(--ease);
 }
 
-.brand:hover .brand-mark {
-  transform: rotate(24deg);
+.brand:hover .brand-logo {
+  transform: rotate(14deg) scale(1.05);
 }
 
 .nav-link {

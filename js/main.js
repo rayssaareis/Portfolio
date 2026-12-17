@@ -503,12 +503,12 @@
     still.width = fx.cw;
     still.height = fx.ch;
     const st = still.getContext('2d');
-    st.shadowColor = 'rgba(2, 4, 12, 0.46)';
+    st.shadowColor = 'rgba(2, 4, 12, 0.276)';
     st.shadowBlur = 10 * fx.dpr;
     st.shadowOffsetX = -8 * fx.dpr;
     st.shadowOffsetY = 10 * fx.dpr;
     st.drawImage(mask, 0, 0);
-    st.shadowColor = 'rgba(2, 4, 12, 0.26)';
+    st.shadowColor = 'rgba(2, 4, 12, 0.156)';
     st.shadowBlur = 32 * fx.dpr;
     st.shadowOffsetX = -18 * fx.dpr;
     st.shadowOffsetY = 24 * fx.dpr;
