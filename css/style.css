@@ -412,11 +412,11 @@ svg {
 .eyebrow-comment {
   display: inline-block;
   flex: 0 0 auto;
-  width: 24ch;
+  width: 32ch;
   overflow: hidden;
   color: var(--text-soft);
   white-space: nowrap;
-  animation: eyebrow-type 1.15s steps(24, end) 0.25s both;
+  animation: eyebrow-type 1.15s steps(32, end) 0.25s both;
 }
 
 .tok-sep {
@@ -438,7 +438,7 @@ svg {
     width: 0;
   }
   to {
-    width: 24ch;
+    width: 32ch;
   }
 }
 
@@ -1792,155 +1792,72 @@ html:not(.js) .carousel-viewport {
 
 .stack-card {
   --cat: var(--accent);
-  --cat-rgb: 196, 181, 253;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 0;
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(14, 19, 35, 0.9), rgba(8, 11, 21, 0.94));
+  background: linear-gradient(160deg, rgba(19, 25, 44, 0.62), rgba(9, 13, 24, 0.88));
   border: 1px solid var(--border);
   border-radius: 24px;
-  box-shadow:
-    0 34px 70px -38px rgba(0, 0, 0, 0.95),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  box-shadow: var(--shadow-card);
 }
 
 .stack-card--backend {
   --cat: #a78bfa;
-  --cat-rgb: 139, 92, 246;
 }
 
 .stack-card--dados {
   --cat: #60a5fa;
-  --cat-rgb: 59, 130, 246;
+}
+
+.stack-card--sistemas {
+  --cat: #fb923c;
 }
 
 .stack-card--ia {
   --cat: #22d3ee;
-  --cat-rgb: 34, 211, 238;
 }
 
-.stack-card--web {
-  --cat: #fb923c;
-  --cat-rgb: 251, 146, 60;
-}
-
-.stack-bar {
+.stack-head {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.62rem 0.95rem;
-  background: rgba(255, 255, 255, 0.026);
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
-.stack-dots {
-  display: inline-flex;
-  gap: 0.3rem;
-}
-
-.stack-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fb7185;
-  opacity: 0.8;
-}
-
-.stack-dots span:nth-child(2) {
-  background: #fbbf24;
-}
-
-.stack-dots span:nth-child(3) {
-  background: #34d399;
-}
-
-.stack-cmd {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-muted);
-}
-
-.stack-cmd::before {
-  content: "$ ";
-  color: var(--accent-strong);
-}
-
-.stack-cmd::after {
-  content: "▋";
-  margin-left: 0.22rem;
-  color: var(--accent);
-  animation: stack-blink 1.3s steps(1) infinite;
-}
-
-@keyframes stack-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.stack-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  margin-left: auto;
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-  white-space: nowrap;
-}
-
-.stack-count::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #86efac;
-  box-shadow: 0 0 10px rgba(134, 239, 172, 0.6);
-}
-
-.stack-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1rem 1.1rem 1.15rem;
-}
-
-.stack-cat {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.35rem;
-  padding: 0 0.35rem;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 1.2rem 1.4rem 0.9rem;
 }
 
 .stack-num {
+  flex: 0 0 auto;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
   color: var(--cat);
 }
 
-.stack-cat h3 {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+.stack-head h3 {
+  min-width: 0;
+  font-size: 1.02rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: var(--text);
+  text-wrap: balance;
 }
 
-.stack-rule {
-  flex: 1;
+.stack-head-rule {
+  flex: 1 1 1.5rem;
+  align-self: center;
+  min-width: 0.75rem;
   height: 1px;
-  min-width: 16px;
-  background: linear-gradient(90deg, rgba(var(--cat-rgb), 0.5), transparent);
+  background: repeating-linear-gradient(90deg, rgba(196, 181, 253, 0.26) 0 4px, transparent 4px 8px);
+}
+
+.stack-count {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  white-space: nowrap;
 }
 
 .stack-list {
@@ -1948,7 +1865,8 @@ html:not(.js) .carousel-viewport {
   flex: 1;
   flex-direction: column;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0.5rem;
+  border-top: 1px solid rgba(196, 181, 253, 0.085);
   list-style: none;
 }
 
@@ -1956,20 +1874,18 @@ html:not(.js) .carousel-viewport {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 42px;
-  padding: 0.38rem 0.45rem;
-  border-top: 1px solid rgba(196, 181, 253, 0.075);
-  border-radius: 10px;
+  gap: 0.75rem;
+  min-height: 46px;
+  padding: 0.56rem 1.4rem;
   transition: background-color 0.2s ease;
 }
 
-.stack-list .stack-row:first-child {
-  border-top-color: transparent;
+.stack-row + .stack-row {
+  border-top: 1px solid rgba(196, 181, 253, 0.085);
 }
 
 .stack-row:hover {
-  background: rgba(196, 181, 253, 0.055);
+  background: rgba(196, 181, 253, 0.05);
 }
 
 .stack-logos {
@@ -1977,7 +1893,7 @@ html:not(.js) .carousel-viewport {
   flex: 0 0 auto;
   align-items: center;
   gap: 3px;
-  width: 64px;
+  width: 72px;
 }
 
 .stack-logo {
@@ -1987,13 +1903,54 @@ html:not(.js) .carousel-viewport {
   background: var(--logo-color, var(--accent));
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
-  opacity: 0.86;
+  opacity: 0.9;
   transition: opacity 0.2s ease, transform 0.2s var(--ease);
 }
 
 .stack-row:hover .stack-logo {
   opacity: 1;
-  transform: scale(1.08);
+  transform: scale(1.06);
+}
+
+.stack-leader {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(196, 181, 253, 0.26) 0 1px, transparent 1px 6px);
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.stack-row:hover .stack-leader {
+  opacity: 1;
+}
+
+.stack-mark {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--text-soft);
+  opacity: 0.75;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s var(--ease);
+}
+
+.stack-row:hover .stack-mark {
+  color: var(--cat);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.stack-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: pretty;
 }
 
 .stack-logo--java {
@@ -2001,14 +1958,64 @@ html:not(.js) .carousel-viewport {
   --logo-color: #f89820;
 }
 
+.stack-logo--springboot {
+  --logo: url("../assets/logos/springboot.svg");
+  --logo-color: #6db33f;
+}
+
+.stack-logo--springsecurity {
+  --logo: url("../assets/logos/springsecurity.svg");
+  --logo-color: #6db33f;
+}
+
 .stack-logo--spring {
   --logo: url("../assets/logos/spring.svg");
   --logo-color: #6db33f;
 }
 
-.stack-logo--junit {
-  --logo: url("../assets/logos/junit.svg");
-  --logo-color: #e05a52;
+.stack-logo--jpa {
+  --logo: url("../assets/logos/jpa.svg");
+  --logo-color: #c4b5fd;
+}
+
+.stack-logo--hibernate {
+  --logo: url("../assets/logos/hibernate.svg");
+  --logo-color: #bcae79;
+}
+
+.stack-logo--python {
+  --logo: url("../assets/logos/python.svg");
+  --logo-color: #facc15;
+}
+
+.stack-logo--api {
+  --logo: url("../assets/logos/api.svg");
+  --logo-color: #c4b5fd;
+}
+
+.stack-logo--postgresql {
+  --logo: url("../assets/logos/postgresql.svg");
+  --logo-color: #60a5fa;
+}
+
+.stack-logo--mysql {
+  --logo: url("../assets/logos/mysql.svg");
+  --logo-color: #f29111;
+}
+
+.stack-logo--sql {
+  --logo: url("../assets/logos/sql.svg");
+  --logo-color: #38bdf8;
+}
+
+.stack-logo--git {
+  --logo: url("../assets/logos/git.svg");
+  --logo-color: #f05032;
+}
+
+.stack-logo--github {
+  --logo: url("../assets/logos/github.svg");
+  --logo-color: #f5f3ff;
 }
 
 .stack-logo--maven {
@@ -2021,44 +2028,9 @@ html:not(.js) .carousel-viewport {
   --logo-color: #3ddc97;
 }
 
-.stack-logo--postgresql {
-  --logo: url("../assets/logos/postgresql.svg");
-  --logo-color: #60a5fa;
-}
-
-.stack-logo--sql {
-  --logo: url("../assets/logos/sql.svg");
-  --logo-color: #38bdf8;
-}
-
-.stack-logo--jpa {
-  --logo: url("../assets/logos/jpa.svg");
-  --logo-color: #c4b5fd;
-}
-
-.stack-logo--gemini {
-  --logo: url("../assets/logos/gemini.svg");
-  --logo-color: #c084fc;
-}
-
-.stack-logo--ocr {
-  --logo: url("../assets/logos/ocr.svg");
-  --logo-color: #22d3ee;
-}
-
-.stack-logo--ollama {
-  --logo: url("../assets/logos/ollama.svg");
-  --logo-color: #f5f3ff;
-}
-
-.stack-logo--meta {
-  --logo: url("../assets/logos/meta.svg");
-  --logo-color: #2f8cff;
-}
-
-.stack-logo--python {
-  --logo: url("../assets/logos/python.svg");
-  --logo-color: #facc15;
+.stack-logo--docker {
+  --logo: url("../assets/logos/docker.svg");
+  --logo-color: #2496ed;
 }
 
 .stack-logo--html5 {
@@ -2076,45 +2048,198 @@ html:not(.js) .carousel-viewport {
   --logo-color: #f7df1e;
 }
 
-.stack-logo--git {
-  --logo: url("../assets/logos/git.svg");
-  --logo-color: #f05032;
+.stack-logo--bash {
+  --logo: url("../assets/logos/bash.svg");
+  --logo-color: #4eaa25;
 }
 
-.stack-logo--github {
-  --logo: url("../assets/logos/github.svg");
+.stack-logo--powershell {
+  --logo: url("../assets/logos/powershell.svg");
+  --logo-color: #5391fe;
+}
+
+.stack-logo--linux {
+  --logo: url("../assets/logos/linux.svg");
   --logo-color: #f5f3ff;
 }
 
-.stack-name {
-  flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  white-space: nowrap;
+.stack-logo--windows {
+  --logo: url("../assets/logos/windows.svg");
+  --logo-color: #00a4ef;
 }
 
-.stack-leader {
-  flex: 1 1 20px;
-  min-width: 10px;
+.stack-logo--arduino {
+  --logo: url("../assets/logos/arduino.svg");
+  --logo-color: #00979d;
+}
+
+.stack-logo--esp32 {
+  --logo: url("../assets/logos/esp32.svg");
+  --logo-color: #e7352c;
+}
+
+.stack-logo--intellij {
+  --logo: url("../assets/logos/intellij.svg");
+  --logo-color: #fe315d;
+}
+
+.stack-logo--vscode {
+  --logo: url("../assets/logos/vscode.svg");
+  --logo-color: #22a7f0;
+}
+
+.stack-logo--ollama {
+  --logo: url("../assets/logos/ollama.svg");
+  --logo-color: #f5f3ff;
+}
+
+.stack-logo--ai-api {
+  --logo: url("../assets/logos/ai-api.svg");
+  --logo-color: #22d3ee;
+}
+
+.stack-logo--ocr {
+  --logo: url("../assets/logos/ocr.svg");
+  --logo-color: #22d3ee;
+}
+
+.stack-logo--security {
+  --logo: url("../assets/logos/security.svg");
+  --logo-color: #34d399;
+}
+
+/* ---------- Stack: entrada em modo terminal ---------- */
+
+.stack-card {
+  --boot-delay: 0s;
+}
+
+.stack-grid > .stack-card:nth-child(2) {
+  --boot-delay: 0.12s;
+}
+
+.stack-grid > .stack-card:nth-child(3) {
+  --boot-delay: 0.24s;
+}
+
+.stack-grid > .stack-card:nth-child(4) {
+  --boot-delay: 0.36s;
+}
+
+.stack-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
   height: 1px;
-  margin-top: 2px;
-  background-image: linear-gradient(90deg, rgba(196, 181, 253, 0.25) 33%, transparent 0);
-  background-size: 6px 1px;
-  background-repeat: repeat-x;
-  opacity: 0.7;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--cat) 22%, var(--cat) 78%, transparent);
+  box-shadow: 0 0 12px var(--cat);
+  opacity: 0;
 }
 
-.stack-note {
-  flex: 0 1 auto;
-  max-width: 34ch;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--text-muted);
-  text-align: right;
-  text-wrap: pretty;
+.stack-card.is-visible::before {
+  animation: stack-scan 1.1s var(--ease) calc(var(--boot-delay) + 0.1s) both;
+}
+
+.stack-card.is-visible .stack-num {
+  animation: stack-fade 0.4s ease calc(var(--boot-delay) + 0.08s) both;
+}
+
+.stack-card.is-visible .stack-head-rule {
+  transform-origin: left center;
+  animation: stack-rule 0.65s var(--ease) calc(var(--boot-delay) + 0.16s) both;
+}
+
+.stack-card.is-visible .stack-count {
+  animation: stack-fade 0.4s ease calc(var(--boot-delay) + 0.52s) both;
+}
+
+.stack-card.is-visible .stack-row {
+  animation: stack-row-boot 0.55s var(--ease) both;
+}
+
+.stack-card.is-visible .stack-row:nth-child(1) {
+  animation-delay: calc(var(--boot-delay) + 0.32s);
+}
+
+.stack-card.is-visible .stack-row:nth-child(2) {
+  animation-delay: calc(var(--boot-delay) + 0.43s);
+}
+
+.stack-card.is-visible .stack-row:nth-child(3) {
+  animation-delay: calc(var(--boot-delay) + 0.54s);
+}
+
+.stack-card.is-visible .stack-row:nth-child(4) {
+  animation-delay: calc(var(--boot-delay) + 0.65s);
+}
+
+.stack-card.is-visible .stack-row:nth-child(5) {
+  animation-delay: calc(var(--boot-delay) + 0.76s);
+}
+
+.stack-card.is-visible .stack-row:nth-child(6) {
+  animation-delay: calc(var(--boot-delay) + 0.87s);
+}
+
+.stack-card.is-visible .stack-row:nth-child(7) {
+  animation-delay: calc(var(--boot-delay) + 0.98s);
+}
+
+@keyframes stack-scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes stack-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stack-rule {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes stack-row-boot {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+    clip-path: inset(0 100% 0 0);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 /* ---------- Contato ---------- */
@@ -2514,37 +2639,45 @@ html:not(.js) .carousel-viewport {
 }
 
 @media (max-width: 680px) {
-  .stack-bar {
-    padding: 0.58rem 0.8rem;
+  .stack-head {
+    gap: 0.5rem;
+    padding: 1.05rem 0.8rem 0.8rem;
   }
 
-  .stack-cmd::after {
+  .stack-head h3 {
+    font-size: 0.96rem;
+  }
+
+  .stack-head-rule {
     display: none;
-  }
-
-  .stack-card-body {
-    padding: 0.9rem 0.75rem 1rem;
   }
 
   .stack-row {
-    display: grid;
-    flex: 0 0 auto;
-    grid-template-columns: 64px minmax(0, 1fr);
-    column-gap: 0.6rem;
-    row-gap: 0.15rem;
-    align-items: center;
-    padding: 0.55rem 0.3rem;
+    gap: 0.4rem;
+    padding: 0.56rem 0.8rem;
   }
 
-  .stack-leader {
-    display: none;
+  .stack-logos {
+    gap: 2px;
+    width: 55px;
   }
 
-  .stack-note {
-    grid-column: 2;
-    max-width: none;
-    font-size: 0.78rem;
-    text-align: left;
+  .stack-logo {
+    width: 17px;
+    height: 17px;
+  }
+
+  .stack-name {
+    font-size: clamp(0.7rem, 2.9vw, 0.77rem);
+    letter-spacing: -0.02em;
+  }
+
+  .stack-count {
+    font-size: 0.62rem;
+  }
+
+  .stack-mark {
+    font-size: 0.82rem;
   }
 }
 
