@@ -232,6 +232,7 @@
       let lastFrameTime = 0;
       let touching = false;
       let expandHover = false;
+      let keyboardPause = false;
       let lastTrigger = null;
 
       let dragActive = false;
@@ -286,7 +287,8 @@
         dots.forEach((dot, i) => {
           const active = i === idx;
           dot.classList.toggle('is-active', active);
-          dot.setAttribute('aria-selected', String(active));
+          if (active) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
         });
       };
 
@@ -345,8 +347,8 @@
           } else if (
             !motionQuery.matches &&
             !expandHover &&
+            !keyboardPause &&
             !(lightbox && lightbox.open) &&
-            !carousel.matches(':focus-within') &&
             now >= idleUntil
           ) {
             autoBlend = Math.min(1, autoBlend + dt * 1.1);
@@ -442,6 +444,7 @@
       viewport.addEventListener('pointerdown', (event) => {
         if (event.pointerType === 'touch') return;
         if (event.button !== 0) return;
+        keyboardPause = false;
         if (event.target instanceof Element && event.target.closest('button')) return;
 
         dragActive = true;
@@ -478,6 +481,7 @@
       viewport.addEventListener('dragstart', (event) => event.preventDefault());
 
       viewport.addEventListener('keydown', (event) => {
+        keyboardPause = true;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
           glideToIndex(current - 1);
@@ -497,7 +501,22 @@
         });
       });
 
-      carousel.addEventListener('focusout', () => {
+      carousel.addEventListener('pointerdown', () => {
+        keyboardPause = false;
+      });
+
+      carousel.addEventListener('focusin', (event) => {
+        if (event.target instanceof Element && event.target.matches(':focus-visible')) {
+          keyboardPause = true;
+        }
+        pauseDrift();
+      });
+
+      carousel.addEventListener('focusout', (event) => {
+        const next = event.relatedTarget;
+        if (!(next instanceof Node) || !carousel.contains(next)) {
+          keyboardPause = false;
+        }
         pauseDrift(900);
       });
 
