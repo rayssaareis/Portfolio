@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>JPA</title>
+  <g fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 14h-8v36h8"/>
+    <path d="M44 14h8v36h-8"/>
+  </g>
+  <text x="32" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#e9e3ff">JPA</text>
+</svg>
