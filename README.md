@@ -1,10 +1,19 @@
+<div align="center">
+
+<img src="assets/icons/favicon-48.png" alt="Logo" width="50" /> 
+
 # Portfólio | Rayssa Reis
 
-Portfólio pessoal de **Rayssa Reis**, desenvolvedora backend em formação com foco em **Java**, **Spring Boot**, **APIs REST** e **PostgreSQL**. Reúne projetos reais, stack organizada por área e canais de contato em uma interface de página única, com identidade visual escura e estética de terminal.
+
+[![Capa do portfólio de Rayssa Reis](assets/images/websiteScreenshot.png)](https://rayssaareis.github.io/Portfolio/)
 
 **Site:** https://rayssaareis.github.io/Portfolio/
 
-![Capa do portfólio de Rayssa Reis](assets/images/og-cover.jpg)
+</div>
+
+<br>
+
+Portfólio pessoal de **Rayssa Reis**, desenvolvedora backend em formação com foco em **Java**, **Spring Boot**, **APIs REST** e **PostgreSQL**. Reúne projetos reais, stack organizada por área e canais de contato em uma interface de página única, com identidade visual escura e estética de terminal.
 
 ## Sobre o projeto
 
